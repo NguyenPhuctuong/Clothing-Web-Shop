@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Sản Phẩm - ModernFit</title>
+    <link rel="stylesheet" href="product.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo"><h1>ModernFit</h1></div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="product.html">Danh Sách Sản Phẩm</a></li>
+                    <li><a href="cart.html">Giỏ Hàng</a></li>
+                    <li><a href="login.html">Đăng Nhập</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="products-container">
+            <aside class="sidebar">
+                <h3>Danh Mục</h3>
+                <div id="categories"></div>
+            </aside>
+            
+            <section class="products-section">
+                <h2>Danh Sách Sản Phẩm</h2>
+                <div class="products-grid" id="products-list"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 ModernFit. Bảo lưu mọi quyền.</p>
+    </footer>
+
+    <script src="scripts/api.js"></script>
+    <script src="scripts/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - ModernFit</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo"><h1>ModernFit</h1></div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="product.html">Danh Sách Sản Phẩm</a></li>
+                    <li><a href="cart.html">Giỏ Hàng</a></li>
+                    <li><a href="login.html">Đăng Nhập</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="cart-container">
+            <h2>Giỏ Hàng</h2>
+            <table class="cart-table">
+                <thead>
+                    <tr>
+                        <th>Sản Phẩm</th>
+                        <th>Giá</th>
+                        <th>Số Lượng</th>
+                        <th>Tổng</th>
+                        <th>Hành Động</th>
+                    </tr>
+                </thead>
+                <tbody id="cart-items"></tbody>
+            </table>
+            
+            <div class="cart-summary">
+                <h3>Tổng Tiền: <span id="total-price">0</span> VND</h3>
+                <a href="product.html" class="btn-secondary">Tiếp Tục Mua Sắm</a>
+                <button onclick="checkout()" class="btn-primary">Thanh Toán</button>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 ModernFit. Bảo lưu mọi quyền.</p>
+    </footer>
+
+    <script src="scripts/cart.js"></script>
+</body>
+</html>

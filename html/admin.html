@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - ModernFit</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>ModernFit Admin</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-section="dashboard" class="menu-link active">📊 Dashboard</a></li>
+                <li><a href="#" data-section="products" class="menu-link">📦 Sản Phẩm</a></li>
+                <li><a href="#" data-section="orders" class="menu-link">🛒 Đơn Hàng</a></li>
+                <li><a href="#" data-section="users" class="menu-link">👥 Người Dùng</a></li>
+                <li><a href="#" data-section="categories" class="menu-link">🏷️ Danh Mục</a></li>
+                <li><a href="index.html">🏠 Về Trang Chủ</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="admin-header">
+                <h1>Quản Lý Admin</h1>
+                <button class="logout-btn" onclick="logout()">Đăng Xuất</button>
+            </div>
+
+            <!-- Alert Messages -->
+            <div id="alertContainer"></div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section">
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3>📦 Tổng Sản Phẩm</h3>
+                        <div class="stat-number" id="totalProducts">0</div>
+                        <div class="stat-label">sản phẩm trong kho</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>🛒 Tổng Đơn Hàng</h3>
+                        <div class="stat-number" id="totalOrders">0</div>
+                        <div class="stat-label">đơn hàng đã đặt</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>💰 Doanh Thu</h3>
+                        <div class="stat-number" id="totalRevenue">0</div>
+                        <div class="stat-label">VND</div>
+                    </div>
+                    <div class="dashboard-card">
+                        <h3>👥 Tổng Người Dùng</h3>
+                        <div class="stat-number" id="totalUsers">0</div>
+                        <div class="stat-label">tài khoản đã tạo</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Products Section -->
+            <section id="products" class="content-section" style="display:none;">
+                <div class="section-container">
+                    <h2>Quản Lý Sản Phẩm</h2>
+                    
+                    <div class="search-filter">
+                        <input type="text" id="productSearch" placeholder="Tìm kiếm sản phẩm...">
+                        <button class="btn btn-primary" onclick="openProductModal()">➕ Thêm Sản Phẩm Mới</button>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Hình Ảnh</th>
+                                    <th>Tên Sản Phẩm</th>
+                                    <th>Giá</th>
+                                    <th>Danh Mục</th>
+                                    <th>Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Orders Section -->
+            <section id="orders" class="content-section" style="display:none;">
+                <div class="section-container">
+                    <h2>Quản Lý Đơn Hàng</h2>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Mã Đơn</th>
+                                    <th>Ngày Đặt</th>
+                                    <th>Số Lượng Sản Phẩm</th>
+                                    <th>Tổng Tiền</th>
+                                    <th>Trạng Thái</th>
+                                    <th>Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ordersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section id="users" class="content-section" style="display:none;">
+                <div class="section-container">
+                    <h2>Quản Lý Người Dùng</h2>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email</th>
+                                    <th>Tên</th>
+                                    <th>Ngày Tạo</th>
+                                    <th>Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Categories Section -->
+            <section id="categories" class="content-section" style="display:none;">
+                <div class="section-container">
+                    <h2>Quản Lý Danh Mục</h2>
+
+                    <button class="btn btn-primary" style="margin-bottom: 1rem;" onclick="openCategoryModal()">➕ Thêm Danh Mục Mới</button>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Tên Danh Mục</th>
+                                    <th>Số Sản Phẩm</th>
+                                    <th>Hành Động</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm/Sửa Sản Phẩm</h2>
+                <button class="close-btn" onclick="closeProductModal()">&times;</button>
+            </div>
+            <form id="productForm">
+                <div class="form-group">
+                    <label for="productName">Tên Sản Phẩm:</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-group">
+                    <label for="productPrice">Giá:</label>
+                    <input type="number" id="productPrice" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label for="productCategory">Danh Mục:</label>
+                    <select id="productCategory" required>
+                        <option value="">Chọn danh mục...</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="productImage">URL Hình Ảnh:</label>
+                    <input type="url" id="productImage">
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Mô Tả:</label>
+                    <textarea id="productDescription"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeProductModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Sản Phẩm</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Thêm/Sửa Danh Mục</h2>
+                <button class="close-btn" onclick="closeCategoryModal()">&times;</button>
+            </div>
+            <form id="categoryForm">
+                <div class="form-group">
+                    <label for="categoryName">Tên Danh Mục:</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeCategoryModal()">Hủy</button>
+                    <button type="submit" class="btn btn-primary">Lưu Danh Mục</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="api.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

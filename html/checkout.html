@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thanh Toán - ModernFit</title>
+    <link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo"><h1>ModernFit</h1></div>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Trang Chủ</a></li>
+                    <li><a href="product.html">Danh Sách Sản Phẩm</a></li>
+                    <li><a href="cart.html">Giỏ Hàng</a></li>
+                    <li><a href="login.html">Đăng Nhập</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="checkout-container">
+            <h2>Thanh Toán / Đặt Hàng</h2>
+            
+            <div class="checkout-content">
+                <div class="checkout-form">
+                    <form id="checkout-form">
+                        <h3>Thông Tin Người Nhận</h3>
+                        <input type="text" placeholder="Họ và Tên" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="tel" placeholder="Số Điện Thoại" required>
+                        <input type="text" placeholder="Địa Chỉ" required>
+                        <input type="text" placeholder="Thành Phố" required>
+                        <input type="text" placeholder="Mã Postal" required>
+                        
+                        <h3>Phương Thức Thanh Toán</h3>
+                        <label><input type="radio" name="payment" value="cod"> Thanh toán khi nhận hàng</label>
+                        <label><input type="radio" name="payment" value="card"> Thanh toán bằng thẻ</label>
+                        
+                        <button type="submit" class="btn-primary">Đặt Hàng</button>
+                    </form>
+                </div>
+                
+                <div class="order-summary">
+                    <h3>Tóm Tắt Đơn Hàng</h3>
+                    <div id="order-items"></div>
+                    <h3>Tổng Cộng: <span id="order-total">0</span> VND</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 ModernFit. Bảo lưu mọi quyền.</p>
+    </footer>
+
+    <script src="scripts/checkout.js"></script>
+</body>
+</html>
